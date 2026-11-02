@@ -27,6 +27,8 @@ export type ActionsSchema = {
 	pad_page_next: { options: NoOptions }
 	pad_page_previous: { options: NoOptions }
 	pad_page_go: { options: { page: number } }
+	go_button: { options: NoOptions }
+	go_button_hold: { options: NoOptions }
 }
 
 /** What the action callbacks need from the module */
@@ -208,5 +210,15 @@ export function actionDefinitions(host: ActionHost): CompanionActionDefinitions<
 				await host.send(Commands.padPage(page), `효과음 ${page}번째 뱅크`)
 			},
 		},
+		go_button: simple(
+			'GO 단추 (앱 설정대로) · GO button',
+			"큐플레이어 설정 › 화면 'GO 누르면'과 같은 동작: 재생/일시정지 · 재생/페이드아웃 · 다음 곡 GO ('보이기만'이면 Space 처럼 재생/일시정지). CuePlayer 맥 1.1.62 · 윈도우 1.0.72~",
+			Commands.goButton,
+		),
+		go_button_hold: simple(
+			'GO 길게 (앱 설정대로) · GO button hold',
+			"큐플레이어 설정 › 화면 'GO 길게 누르면'과 같은 동작: 페이드아웃 · 바로 정지 · 보이스오버 ('없음'이면 아무 일도 없음). CuePlayer 맥 1.1.62 · 윈도우 1.0.72~",
+			Commands.goButtonHold,
+		),
 	}
 }

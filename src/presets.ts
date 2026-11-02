@@ -141,6 +141,13 @@ export function presetDefinitions(): { structure: CompanionPresetSection<ModuleS
 		[{ feedbackId: 'playing', options: {}, style: { bgcolor: Colors.green, color: Colors.white } }],
 		icon(Icons.play),
 	)
+	p.go_button = key(
+		'GO 단추 (앱 설정 GO 누르면대로)',
+		'GO',
+		[{ actionId: 'go_button', options: {} }],
+		[{ feedbackId: 'playing', options: {}, style: { bgcolor: Colors.green, color: Colors.white } }],
+		icon(Icons.go),
+	)
 	p.go_selected = key(
 		'고른 곡 처음부터 재생 (Go)',
 		'GO',
@@ -280,7 +287,7 @@ export function presetDefinitions(): { structure: CompanionPresetSection<ModuleS
 					id: 'transport',
 					type: 'simple',
 					name: '곡 조작',
-					presets: ['go_selected', 'pause', 'resume', 'previous', 'skip_back', 'skip_fwd', 'repeat_one'],
+					presets: ['go_button', 'go_selected', 'pause', 'resume', 'previous', 'skip_back', 'skip_fwd', 'repeat_one'],
 				},
 				{
 					id: 'display',

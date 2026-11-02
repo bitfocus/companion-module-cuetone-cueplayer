@@ -87,6 +87,8 @@ describe('actions', () => {
 		await run(defs, 'pad_page_previous')
 		await run(defs, 'pad_page_go', { page: 2 })
 		await run(defs, 'pad_page_go', { page: 0 })
+		await run(defs, 'go_button')
+		await run(defs, 'go_button_hold')
 		expect(sent.map((r) => `${r.method} ${r.path} ${JSON.stringify(r.body)}`)).toEqual([
 			'POST /transport/go {"playlistId":"pA","trackId":"t1"}',
 			'POST /transport/fadeout {}',
@@ -101,6 +103,8 @@ describe('actions', () => {
 			'POST /pads/page/next {}',
 			'POST /pads/page/previous {}',
 			'PUT /pads/page {"page":2}',
+			'POST /go-button {}',
+			'POST /go-button/hold {}',
 		])
 		await run(defs, 'play_pause')
 		expect(host.togglePlayPause).toHaveBeenCalledOnce()
@@ -137,6 +141,8 @@ describe('actions', () => {
 				'pad_page_next',
 				'pad_page_previous',
 				'pad_page_go',
+				'go_button',
+				'go_button_hold',
 			].sort(),
 		)
 	})
